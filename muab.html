@@ -1,0 +1,726 @@
+ <!DOCTYPE html>
+ <html lang="ar" dir="rtl">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Mutawkel Ahmed | Cloud Solutions Architect</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+     <style>
+         :root {
+             --primary: #6C63FF;
+             --secondary: #4D44DB;
+             --dark: #2F2E41;
+             --light: #F8F9FA;
+             --accent: #FF6584;
+             --gray: #6C757D;
+             --success: #4cc9f0;
+         }
+
+         body {
+             font-family: 'Tajawal', 'Poppins', sans-serif;
+             margin: 0;
+             padding: 0;
+             background-color: var(--light);
+             color: var(--dark);
+             overflow-x: hidden;
+             transition: all 0.3s ease;
+         }
+
+         /* شريط اللغة */
+         .language-switcher {
+             position: fixed;
+             top: 20px;
+             right: 20px;
+             z-index: 1000;
+             display: flex;
+             gap: 10px;
+         }
+
+         .lang-btn {
+             background: rgba(255,255,255,0.9);
+             border: none;
+             padding: 8px 15px;
+             border-radius: 20px;
+             cursor: pointer;
+             font-weight: bold;
+             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+             transition: all 0.3s ease;
+             display: flex;
+             align-items: center;
+             gap: 5px;
+             font-size: 0.9rem;
+         }
+
+         .lang-btn:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+         }
+
+         .lang-btn.active {
+             background: var(--primary);
+             color: white;
+         }
+
+         /* التنقل */
+         nav {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             background: rgba(255,255,255,0.97);
+             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+             z-index: 999;
+             padding: 15px 0;
+             transition: all 0.3s ease;
+         }
+
+         nav.scrolled {
+             padding: 10px 0;
+             backdrop-filter: blur(5px);
+             background: rgba(255,255,255,0.85);
+         }
+
+         .nav-container {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             max-width: 1200px;
+             margin: 0 auto;
+             padding: 0 20px;
+         }
+
+         .logo {
+             font-weight: 700;
+             font-size: 1.5rem;
+             color: var(--primary);
+             text-decoration: none;
+             display: flex;
+             align-items: center;
+             gap: 10px;
+         }
+
+         .logo img {
+             height: 40px;
+         }
+
+         .nav-links {
+             display: flex;
+             gap: 25px;
+         }
+
+         .nav-links a {
+             color: var(--dark);
+             text-decoration: none;
+             font-weight: 500;
+             position: relative;
+             transition: all 0.3s ease;
+         }
+
+         .nav-links a::after {
+             content: '';
+             position: absolute;
+             bottom: -5px;
+             left: 0;
+             width: 0;
+             height: 2px;
+             background: var(--primary);
+             transition: all 0.3s ease;
+         }
+
+         .nav-links a:hover::after {
+             width: 100%;
+         }
+
+         .nav-links a:hover {
+             color: var(--primary);
+         }
+
+         /* قسم الهيرو */
+         #hero {
+             height: 100vh;
+             display: flex;
+             align-items: center;
+             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+             position: relative;
+             overflow: hidden;
+         }
+
+         .hero-content {
+             position: relative;
+             z-index: 2;
+             max-width: 1200px;
+             margin: 0 auto;
+             padding: 0 20px;
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             width: 100%;
+         }
+
+         .hero-text {
+             max-width: 600px;
+         }
+
+         .hero-title {
+             font-size: 3.5rem;
+             margin-bottom: 20px;
+             line-height: 1.2;
+         }
+
+         .hero-subtitle {
+             font-size: 1.2rem;
+             color: var(--gray);
+             margin-bottom: 30px;
+             line-height: 1.6;
+         }
+
+         .hero-cta {
+             display: inline-block;
+             background: var(--primary);
+             color: white;
+             padding: 15px 30px;
+             border-radius: 50px;
+             text-decoration: none;
+             font-weight: bold;
+             transition: all 0.3s ease;
+             box-shadow: 0 10px 20px rgba(108,99,255,0.3);
+         }
+
+         .hero-cta:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 15px 30px rgba(108,99,255,0.4);
+             background: var(--secondary);
+         }
+
+         .hero-image {
+             width: 500px;
+             height: 500px;
+             background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover;
+             border-radius: 20px;
+             box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+             position: relative;
+             overflow: hidden;
+             animation: float 6s ease-in-out infinite;
+         }
+
+         .hero-image::after {
+             content: '';
+             position: absolute;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             background: linear-gradient(135deg, rgba(108,99,255,0.3) 0%, rgba(108,99,255,0) 70%);
+         }
+
+         /* تأثيرات الحركة */
+         @keyframes float {
+             0% { transform: translateY(0px); }
+             50% { transform: translateY(-20px); }
+             100% { transform: translateY(0px); }
+         }
+
+         /* الأقسام */
+         section {
+             min-height: 100vh;
+             padding: 100px 20px;
+             display: flex;
+             align-items: center;
+         }
+
+         .section-container {
+             max-width: 1200px;
+             margin: 0 auto;
+             width: 100%;
+         }
+
+         .section-title {
+             font-size: 2.5rem;
+             margin-bottom: 50px;
+             position: relative;
+             display: inline-block;
+         }
+
+         .section-title::after {
+             content: '';
+             position: absolute;
+             bottom: -10px;
+             left: 0;
+             width: 60px;
+             height: 4px;
+             background: var(--accent);
+             border-radius: 2px;
+         }
+
+         /* قسم عني */
+         .about-content {
+             display: flex;
+             gap: 50px;
+             align-items: center;
+         }
+
+         .profile-img {
+             width: 300px;
+             height: 300px;
+             border-radius: 50%;
+             object-fit: cover;
+             border: 5px solid var(--primary);
+             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+         }
+
+         /* قسم المهارات */
+         .skills-grid {
+             display: grid;
+             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+             gap: 30px;
+         }
+
+         .skill-card {
+             background: white;
+             border-radius: 10px;
+             padding: 30px;
+             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+             transition: all 0.3s ease;
+             transform: translateY(20px);
+             opacity: 0;
+         }
+
+         .skill-card.visible {
+             transform: translateY(0);
+             opacity: 1;
+         }
+
+         .skill-card:hover {
+             transform: translateY(-10px) !important;
+             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+         }
+
+         .skill-icon {
+             font-size: 2.5rem;
+             color: var(--primary);
+             margin-bottom: 20px;
+         }
+
+         .skill-bar-container {
+             height: 8px;
+             background: #eee;
+             border-radius: 4px;
+             margin-top: 15px;
+             overflow: hidden;
+         }
+
+         .skill-bar {
+             height: 100%;
+             background: var(--primary);
+             border-radius: 4px;
+         }
+
+         /* قسم المشاريع */
+         .project-card {
+             background: white;
+             border-radius: 10px;
+             overflow: hidden;
+             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+             transition: all 0.3s ease;
+             margin-bottom: 30px;
+         }
+
+         .project-card:hover {
+             transform: translateY(-10px);
+             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+         }
+
+         .project-image {
+             height: 250px;
+             background-size: cover;
+             background-position: center;
+         }
+
+         .project-content {
+             padding: 25px;
+         }
+
+         .project-tech {
+             display: flex;
+             flex-wrap: wrap;
+             gap: 10px;
+             margin: 15px 0;
+         }
+
+         .tech-tag {
+             background: var(--light);
+             padding: 5px 10px;
+             border-radius: 20px;
+             font-size: 0.8rem;
+         }
+
+         /* تأثيرات التمرير */
+         .animate-on-scroll {
+             opacity: 0;
+             transform: translateY(30px);
+             transition: opacity 0.6s ease, transform 0.6s ease;
+         }
+
+         .animate-on-scroll.visible {
+             opacity: 1;
+             transform: translateY(0);
+         }
+
+         /* التبديل بين اللغات */
+         [lang="en"] {
+             direction: ltr;
+             font-family: 'Poppins', 'Tajawal', sans-serif;
+         }
+
+         [lang="en"] .section-title::after {
+             left: auto;
+             right: 0;
+         }
+
+         /* تكييم للجوال */
+         @media (max-width: 992px) {
+             .hero-content {
+                 flex-direction: column;
+                 text-align: center;
+                 padding-top: 100px;
+             }
+
+             .hero-text {
+                 margin-bottom: 50px;
+             }
+
+             .hero-image {
+                 width: 300px;
+                 height: 300px;
+             }
+
+             .about-content {
+                 flex-direction: column;
+                 text-align: center;
+             }
+         }
+
+         @media (max-width: 768px) {
+             .nav-links {
+                 display: none;
+             }
+
+             .hero-title {
+                 font-size: 2.5rem;
+             }
+
+             .section-title {
+                 font-size: 2rem;
+             }
+         }
+     </style>
+ </head>
+ <body>
+     <!-- شريط تبديل اللغة -->
+     <div class="language-switcher">
+         <button class="lang-btn active" data-lang="ar">
+             <i class="fas fa-language"></i> العربية
+         </button>
+         <button class="lang-btn" data-lang="en">
+             <i class="fas fa-language"></i> English
+         </button>
+     </div>
+
+     <!-- شريط التنقل -->
+     <nav id="navbar">
+         <div class="nav-container">
+             <a href="#" class="logo">
+                 <i class="fas fa-cloud"></i>
+                 <span class="logo-text" data-i18n="logo">Mutawkel Ahmed</span>
+             </a>
+             <div class="nav-links">
+                 <a href="#about" data-i18n="nav.about">عن المهندس</a>
+                 <a href="#skills" data-i18n="nav.skills">المهارات</a>
+                 <a href="#projects" data-i18n="nav.projects">المشاريع</a>
+                 <a href="#contact" data-i18n="nav.contact">اتصل بي</a>
+             </div>
+         </div>
+     </nav>
+
+     <!-- قسم الهيرو -->
+     <section id="hero">
+         <div class="hero-content">
+             <div class="hero-text">
+                 <h1 class="hero-title" data-i18n="hero.title">مرحباً، أنا متوكل أحمد</h1>
+                 <p class="hero-subtitle" data-i18n="hero.subtitle">مهندس حلول سحابية متخصص في تصميم البنى التحتية الآمنة والقابلة للتطوير</p>
+                 <a href="#contact" class="hero-cta" data-i18n="hero.cta">تواصل معي</a>
+             </div>
+             <div class="hero-image"></div>
+         </div>
+     </section>
+
+     <!-- قسم عني -->
+     <section id="about">
+         <div class="section-container">
+             <h2 class="section-title animate-on-scroll" data-i18n="about.title">عن المهندس</h2>
+             <div class="about-content animate-on-scroll">
+                 <img src="mutawkel.png" alt="Mutawkel Ahmed" class="profile-img">
+                 <div>
+                     <p data-i18n="about.text1">أنا مهندس حلول سحابية معتمد مع أكثر من 5 سنوات من الخبرة في تصميم وتنفيذ البنى التحتية السحابية الآمنة والعالية الأداء.</p>
+                     <p data-i18n="about.text2">متخصص في منصات AWS و Azure و Google Cloud، مع شهادات معتمدة في هندسة الحلول السحابية وأمن المعلومات.</p>
+                     <p data-i18n="about.text3">أساعد الشركات في رحلتها نحو التحول الرقمي من خلال حلول سحابية مبتكرة تلبي احتياجاتهم مع ضمان الأمان والكفاءة الاقتصادية.</p>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- قسم المهارات -->
+     <section id="skills">
+         <div class="section-container">
+             <h2 class="section-title animate-on-scroll" data-i18n="skills.title">المهارات التقنية</h2>
+             <div class="skills-grid">
+                 <div class="skill-card animate-on-scroll">
+                     <div class="skill-icon">
+                         <i class="fab fa-aws"></i>
+                     </div>
+                     <h3 data-i18n="skills.aws.title">حلول AWS</h3>
+                     <p data-i18n="skills.aws.desc">تصميم وتنفيذ حلول متكاملة على منصة أمازون ويب سيرفيسز</p>
+                     <div class="skill-bar-container">
+                         <div class="skill-bar" style="width: 90%"></div>
+                     </div>
+                 </div>
+
+                 <div class="skill-card animate-on-scroll">
+                     <div class="skill-icon">
+                         <i class="fab fa-microsoft"></i>
+                     </div>
+                     <h3 data-i18n="skills.azure.title">حلول Azure</h3>
+                     <p data-i18n="skills.azure.desc">تصميم بنى تحتية متكاملة على منصة مايكروسوفت أزور</p>
+                     <div class="skill-bar-container">
+                         <div class="skill-bar" style="width: 85%"></div>
+                     </div>
+                 </div>
+
+                 <div class="skill-card animate-on-scroll">
+                     <div class="skill-icon">
+                         <i class="fab fa-google"></i>
+                     </div>
+                     <h3 data-i18n="skills.gcp.title">حلول GCP</h3>
+                     <p data-i18n="skills.gcp.desc">تنفيذ وتشغيل حلول سحابية على منصة جوجل كلاود</p>
+                     <div class="skill-bar-container">
+                         <div class="skill-bar" style="width: 75%"></div>
+                     </div>
+                 </div>
+
+                 <div class="skill-card animate-on-scroll">
+                     <div class="skill-icon">
+                         <i class="fas fa-shield-alt"></i>
+                     </div>
+                     <h3 data-i18n="skills.security.title">أمن السحابة</h3>
+                     <p data-i18n="skills.security.desc">حماية البنى التحتية السحابية وتأمين البيانات</p>
+                     <div class="skill-bar-container">
+                         <div class="skill-bar" style="width: 80%"></div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- قسم المشاريع -->
+     <section id="projects">
+         <div class="section-container">
+             <h2 class="section-title animate-on-scroll" data-i18n="projects.title">المشاريع البارزة</h2>
+
+             <div class="project-card animate-on-scroll">
+                 <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80')"></div>
+                 <div class="project-content">
+                     <h3 data-i18n="projects.project1.title">هجرة نظام ERP إلى السحابة</h3>
+                     <p data-i18n="projects.project1.desc">نقل نظام ERP من بنية on-premise إلى AWS مع الحفاظ على الاستمرارية التشغيلية</p>
+                     <div class="project-tech">
+                         <span class="tech-tag">AWS</span>
+                         <span class="tech-tag">RDS</span>
+                         <span class="tech-tag">Terraform</span>
+                     </div>
+                     <a href="#" class="hero-cta" style="display: inline-block; padding: 10px 20px;" data-i18n="projects.view">عرض المشروع</a>
+                 </div>
+             </div>
+
+             <div class="project-card animate-on-scroll">
+                 <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1472&q=80')"></div>
+                 <div class="project-content">
+                     <h3 data-i18n="projects.project2.title">نظام تجارة إلكترونية على Azure</h3>
+                     <p data-i18n="projects.project2.desc">تصميم بنية تحتية عالية التوفر لتطبيق تجارة إلكترونية</p>
+                     <div class="project-tech">
+                         <span class="tech-tag">Azure</span>
+                         <span class="tech-tag">Kubernetes</span>
+                         <span class="tech-tag">Redis</span>
+                     </div>
+                     <a href="#" class="hero-cta" style="display: inline-block; padding: 10px 20px;" data-i18n="projects.view">عرض المشروع</a>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- قسم الاتصال -->
+     <section id="contact">
+         <div class="section-container">
+             <h2 class="section-title animate-on-scroll" data-i18n="contact.title">تواصل معي</h2>
+             <form class="contact-form animate-on-scroll">
+                 <div class="form-group">
+                     <input type="text" placeholder=" " required data-i18n-placeholder="contact.name">
+                     <label data-i18n="contact.name">الاسم الكامل</label>
+                 </div>
+                 <div class="form-group">
+                     <input type="email" placeholder=" " required data-i18n-placeholder="contact.email">
+                     <label data-i18n="contact.email">البريد الإلكتروني</label>
+                 </div>
+                 <div class="form-group">
+                     <textarea placeholder=" " required data-i18n-placeholder="contact.message"></textarea>
+                     <label data-i18n="contact.message">رسالتك</label>
+                 </div>
+                 <button type="submit" data-i18n="contact.submit">إرسال الرسالة</button>
+             </form>
+         </div>
+     </section>
+
+     <script>
+         // بيانات الترجمة
+         const translations = {
+             en: {
+                 "logo": "Mutawkel Ahmed",
+                 "nav.about": "About",
+                 "nav.skills": "Skills",
+                 "nav.projects": "Projects",
+                 "nav.contact": "Contact",
+                 "hero.title": "Hi, I'm Mutawkel Ahmed",
+                 "hero.subtitle": "Cloud Solutions Architect specializing in secure and scalable infrastructures",
+                 "hero.cta": "Get in touch",
+                 "about.title": "About Me",
+                 "about.text1": "I'm a certified Cloud Solutions Architect with over 5 years of experience designing and implementing secure, high-performance cloud infrastructures.",
+                 "about.text2": "Specialized in AWS, Azure, and Google Cloud platforms, with certifications in Cloud Solutions Architecture and Information Security.",
+                 "about.text3": "I help companies in their digital transformation journey through innovative cloud solutions that meet their needs while ensuring security and cost efficiency.",
+                 "skills.title": "Technical Skills",
+                 "skills.aws.title": "AWS Solutions",
+                 "skills.aws.desc": "Design and implement comprehensive solutions on AWS",
+                 "skills.azure.title": "Azure Solutions",
+                 "skills.azure.desc": "Design complete infrastructures on Microsoft Azure",
+                 "skills.gcp.title": "GCP Solutions",
+                 "skills.gcp.desc": "Implement and operate cloud solutions on Google Cloud",
+                 "skills.security.title": "Cloud Security",
+                 "skills.security.desc": "Secure cloud infrastructures and protect data",
+                 "projects.title": "Featured Projects",
+                 "projects.project1.title": "ERP System Migration to Cloud",
+                 "projects.project1.desc": "Migration of ERP system from on-premise to AWS while maintaining operational continuity",
+                 "projects.project2.title": "E-commerce System on Azure",
+                 "projects.project2.desc": "Design of high-availability infrastructure for e-commerce application",
+                 "projects.view": "View Project",
+                 "contact.title": "Contact Me",
+                 "contact.name": "Full Name",
+                 "contact.email": "Email Address",
+                 "contact.message": "Your Message",
+                 "contact.submit": "Send Message"
+             },
+             ar: {
+                 "logo": "متوكل أحمد",
+                 "nav.about": "عن المهندس",
+                 "nav.skills": "المهارات",
+                 "nav.projects": "المشاريع",
+                 "nav.contact": "اتصل بي",
+                 "hero.title": "مرحباً، أنا متوكل أحمد",
+                 "hero.subtitle": "مهندس حلول سحابية متخصص في تصميم البنى التحتية الآمنة والقابلة للتطوير",
+                 "hero.cta": "تواصل معي",
+                 "about.title": "عن المهندس",
+                 "about.text1": "أنا مهندس حلول سحابية معتمد مع أكثر من 5 سنوات من الخبرة في تصميم وتنفيذ البنى التحتية السحابية الآمنة والعالية الأداء.",
+                 "about.text2": "متخصص في منصات AWS و Azure و Google Cloud، مع شهادات معتمدة في هندسة الحلول السحابية وأمن المعلومات.",
+                 "about.text3": "أساعد الشركات في رحلتها نحو التحول الرقمي من خلال حلول سحابية مبتكرة تلبي احتياجاتهم مع ضمان الأمان والكفاءة الاقتصادية.",
+                 "skills.title": "المهارات التقنية",
+                 "skills.aws.title": "حلول AWS",
+                 "skills.aws.desc": "تصميم وتنفيذ حلول متكاملة على منصة أمازون ويب سيرفيسز",
+                 "skills.azure.title": "حلول Azure",
+                 "skills.azure.desc": "تصميم بنى تحتية متكاملة على منصة مايكروسوفت أزور",
+                 "skills.gcp.title": "حلول GCP",
+                 "skills.gcp.desc": "تنفيذ وتشغيل حلول سحابية على منصة جوجل كلاود",
+                 "skills.security.title": "أمن السحابة",
+                 "skills.security.desc": "حماية البنى التحتية السحابية وتأمين البيانات",
+                 "projects.title": "المشاريع البارزة",
+                 "projects.project1.title": "هجرة نظام ERP إلى السحابة",
+                 "projects.project1.desc": "نقل نظام ERP من بنية on-premise إلى AWS مع الحفاظ على الاستمرارية التشغيلية",
+                 "projects.project2.title": "نظام تجارة إلكترونية على Azure",
+                 "projects.project2.desc": "تصميم بنية تحتية عالية التوفر لتطبيق تجارة إلكترونية",
+                 "projects.view": "عرض المشروع",
+                 "contact.title": "تواصل معي",
+                 "contact.name": "الاسم الكامل",
+                 "contact.email": "البريد الإلكتروني",
+                 "contact.message": "رسالتك",
+                 "contact.submit": "إرسال الرسالة"
+             }
+         };
+
+         // تبديل اللغة
+         document.querySelectorAll('.lang-btn').forEach(btn => {
+             btn.addEventListener('click', function() {
+                 const lang = this.dataset.lang;
+                 document.documentElement.lang = lang;
+                 document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+                 // تحديث النشاط على أزرار اللغة
+                 document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                 this.classList.add('active');
+
+                 // تطبيق الترجمة
+                 translatePage(lang);
+             });
+         });
+
+         // تطبيق الترجمة
+         function translatePage(lang) {
+             document.querySelectorAll('[data-i18n]').forEach(el => {
+                 const key = el.getAttribute('data-i18n');
+                 el.textContent = translations[lang][key];
+             });
+
+             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                 const key = el.getAttribute('data-i18n-placeholder');
+                 el.setAttribute('placeholder', translations[lang][key]);
+             });
+         }
+
+         // تأثيرات التمرير
+         function checkScroll() {
+             const elements = document.querySelectorAll('.animate-on-scroll');
+             elements.forEach(el => {
+                 const rect = el.getBoundingClientRect();
+                 const isVisible = (rect.top <= window.innerHeight * 0.8);
+
+                 if (isVisible) {
+                     el.classList.add('visible');
+                 }
+             });
+         }
+
+         // تأثيرات التنقل
+         window.addEventListener('scroll', function() {
+             // تأثير شريط التنقل
+             if (window.scrollY > 50) {
+                 document.getElementById('navbar').classList.add('scrolled');
+             } else {
+                 document.getElementById('navbar').classList.remove('scrolled');
+             }
+
+             // تأثيرات العناصر
+             checkScroll();
+         });
+
+         // تهيئة الصفحة
+         document.addEventListener('DOMContentLoaded', function() {
+             // تطبيق الترجمة الافتراضية
+             translatePage('ar');
+
+             // تهيئة تأثيرات العناصر
+             checkScroll();
+
+             // إضافة تأثيرات للبطاقات
+             const animateElements = document.querySelectorAll('.animate-on-scroll');
+             animateElements.forEach((el, index) => {
+                 el.style.transitionDelay = `${index * 0.1}s`;
+             });
+         });
+     </script>
+ </body>
+ </html>
